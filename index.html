@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TCM Data Management</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            background-color: #1f3c88;
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+
+        button {
+            background-color: #1f3c88;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #162d63;
+        }
+
+        #search {
+            width: 98%;
+            margin-top: 10px;
+        }
+
+        table {
+            margin-top: 15px;
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background-color: #1f3c88;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #eef2ff;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>TCM Government Data Management System</h2>
+
+<!-- INPUT -->
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="village" placeholder="Village">
+<input type="text" id="mobile" placeholder="Mobile">
+
+<button onclick="addData()">Add</button>
+
+<br><br>
+
+<!-- SEARCH -->
+<input type="text" id="search" placeholder="Search by Name, Village or Mobile" onkeyup="searchData()">
+
+<!-- TABLE -->
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Village</th>
+            <th>Mobile</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+let records = [];
+
+// ADD DATA
+function addData() {
+    const name = document.getElementById("name").value.trim();
+    const village = document.getElementById("village").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+
+    if (!name || !village || !mobile) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    records.push({ name, village, mobile });
+
+    document.getElementById("name").value = "";
+    document.getElementById("village").value = "";
+    document.getElementById("mobile").value = "";
+
+    displayData(records);
+}
+
+// DELETE
+function deleteData(index) {
+    if (confirm("Delete this record?")) {
+        records.splice(index, 1);
+        displayData(records);
+    }
+}
+
+// DISPLAY
+function displayData(data) {
+    const tableBody = document.getElementById("tableBody");
+    tableBody.innerHTML = "";
+
+    data.forEach((item, index) => {
+        tableBody.innerHTML += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.village}</td>
+                <td>${item.mobile}</td>
+                <td>
+                    <button onclick="deleteData(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+// SEARCH
+function searchData() {
+    const value = document.getElementById("search").value.toLowerCase();
+
+    const filtered = records.filter(item =>
+        item.name.toLowerCase().includes(value) ||
+        item.village.toLowerCase().includes(value) ||
+        item.mobile.includes(value)
+    );
+
+    displayData(filtered);
+}
+</script>
+
+</body>
+</html>
